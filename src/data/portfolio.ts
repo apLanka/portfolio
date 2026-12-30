@@ -1,8 +1,15 @@
+export type NavIcon = "briefcase" | "user" | "pen" | "message"
+
 export const profile = {
   name: "Pasindu Lanka",
-  brand: "Lanka.",
+  firstName: "Pasindu",
+  brand: "Lanka",
+  role: "AI & Software Engineer",
   url: "https://www.pasindulanka.me",
   email: "hello@pasindulanka.me",
+  location: "Colombo, LK",
+  available: true,
+  avatar: "/brand/me.jpg",
   subtitle:
     "AI & Software Engineer building production LLM applications, agentic workflows, and distributed backends that stay fast and reliable.",
   bio: "B.Sc. Software Engineering undergraduate at SLIIT & ex-Software Engineer at Metarune Labs (100K+ users). Microsoft Certified Azure AI-103. Focused on production LLM applications, agentic workflows, and distributed backends.",
@@ -15,14 +22,12 @@ export const socials = [
   { label: "X", href: "https://x.com/pasindulanka" },
 ]
 
-export const navLinks = [
-  { label: "About", href: "/#about" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Writing", href: "/#writing" },
-  { label: "Contact", href: "/#contact" },
+export const navLinks: { label: string; href: string; icon: NavIcon }[] = [
+  { label: "Work", href: "/#work", icon: "briefcase" },
+  { label: "About", href: "/#about", icon: "user" },
+  { label: "Writing", href: "/#writing", icon: "pen" },
+  { label: "Contact", href: "/#contact", icon: "message" },
 ]
-
-export type PillTone = "indigo" | "purple" | "rose" | "gray"
 
 export type Project = {
   slug: string
@@ -136,11 +141,11 @@ export const projects: Project[] = [
   {
     slug: "trunkward",
     title: "Trunkward",
-    category: "Developer Tool",
+    category: "Dev Tool",
     type: "Go",
     year: "2026",
     summary:
-      "Stacked-PR CLI and serial merge queue engine with GitHub check gating and PostgreSQL persistence.",
+      "Stacked-PR CLI and serial merge queue engine in Go with GitHub check gating and PostgreSQL persistence.",
     overview:
       "Trunkward makes stacked pull requests practical. A CLI manages the stack locally, while a serial merge queue lands each change onto trunk only after its GitHub checks pass.",
     architecture: [
@@ -166,30 +171,34 @@ export const projects: Project[] = [
   },
 ]
 
-export const experience = [
+export const experience: {
+  role: string
+  org: string
+  note?: string
+  period: string
+  current?: boolean
+}[] = [
   {
     role: "Freelance AI & Software Engineer",
     org: "Tradeklar",
     period: "Aug 2026 – Present",
-    pill: "indigo" as PillTone,
+    current: true,
   },
   {
     role: "Software Engineer",
     org: "Metarune Labs",
+    note: "100K+ users, multi-tenant AWS & LLM features",
     period: "2023 – 2026",
-    pill: "gray" as PillTone,
-  },
-  {
-    role: "B.Sc. (Hons) Software Engineering",
-    org: "SLIIT",
-    period: "2023 – 2027",
-    pill: "gray" as PillTone,
   },
   {
     role: "Azure AI Apps & Agents Developer Associate (AI-103)",
     org: "Microsoft",
     period: "Aug 2026",
-    pill: "rose" as PillTone,
+  },
+  {
+    role: "B.Sc. (Hons) Software Engineering",
+    org: "SLIIT",
+    period: "2023 – 2027",
   },
 ]
 
