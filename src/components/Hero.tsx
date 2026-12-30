@@ -67,7 +67,7 @@ export function Hero() {
         style={{ animationDelay: "210ms" }}
       >
         <Link
-          href="#work"
+          href="#projects"
           className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-ink/85"
         >
           View my work

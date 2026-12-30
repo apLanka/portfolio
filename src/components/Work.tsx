@@ -3,7 +3,7 @@ import { projects } from "@/data/portfolio"
 
 export function Work() {
   return (
-    <section id="work" className="scroll-mt-20 border-t border-line py-16 sm:py-24">
+    <section id="projects" className="scroll-mt-20 border-t border-line py-16 sm:py-24">
       <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4 sm:mb-12">
         <div className="flex items-baseline gap-4">
           <span className="font-mono text-xs text-muted">01 /</span>
@@ -17,7 +17,7 @@ export function Work() {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-3">
         {projects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}

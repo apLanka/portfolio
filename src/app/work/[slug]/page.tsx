@@ -29,7 +29,7 @@ export default async function CaseStudy({ params }: Props) {
   return (
     <article className="pb-8 pt-10 sm:pt-14">
       <Link
-        href="/#work"
+        href="/#projects"
         className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors duration-200 hover:text-ink"
       >
         <ArrowLeft className="size-3.5" aria-hidden />

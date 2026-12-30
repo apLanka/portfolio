@@ -12,7 +12,7 @@ export function ProjectCard({ project }: { project: Project }) {
           src={project.image}
           alt={`${project.title} preview`}
           fill
-          sizes="(min-width: 768px) 520px, 100vw"
+          sizes="(min-width: 768px) 340px, 100vw"
           className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025]"
         />
       </div>
