@@ -1,5 +1,3 @@
-export type NavIcon = "briefcase" | "user" | "pen" | "message"
-
 export const profile = {
   name: "Pasindu Lanka",
   firstName: "Pasindu",
@@ -12,7 +10,7 @@ export const profile = {
   avatar: "/brand/me.jpg",
   subtitle:
     "AI & Software Engineer building production LLM applications, agentic workflows, and distributed backends that stay fast and reliable.",
-  bio: "B.Sc. Software Engineering undergraduate at SLIIT & ex-Software Engineer at Metarune Labs (100K+ users). Microsoft Certified Azure AI-103. Focused on production LLM applications, agentic workflows, and distributed backends.",
+  bio: "I'm a software and AI engineer from Sri Lanka focused on turning messy LLM prototypes into fast, reliable products. I enjoy designing clean system boundaries, agentic workflows, and developer tools that stay predictable under real-world load.",
   skills: ["LLM Apps", "AI Agents", "MCP / RAG", "TypeScript", "Go", "AWS / Azure"],
 }
 
@@ -22,11 +20,11 @@ export const socials = [
   { label: "X", href: "https://x.com/pasindulanka" },
 ]
 
-export const navLinks: { label: string; href: string; icon: NavIcon }[] = [
-  { label: "Work", href: "/#work", icon: "briefcase" },
-  { label: "About", href: "/#about", icon: "user" },
-  { label: "Writing", href: "/#writing", icon: "pen" },
-  { label: "Contact", href: "/#contact", icon: "message" },
+export const navLinks: { label: string; href: string }[] = [
+  { label: "Projects", href: "/#projects" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Contact", href: "/#contact" },
 ]
 
 export type Project = {
@@ -75,37 +73,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Gemini", "Leonardo AI", "Cloudflare R2"],
     links: [{ label: "Live demo", href: "https://wallflox-2opr.vercel.app/" }],
     image: "/projects/wallflox.png",
-  },
-  {
-    slug: "tradeklar",
-    title: "Tradeklar",
-    category: "Freelance",
-    type: "Full-Stack",
-    year: "2026",
-    summary:
-      "EU TARIC/CBAM customs and landed-cost calculation platform built with Next.js, NestJS, and automated freight scrapers.",
-    overview:
-      "Tradeklar helps importers understand what a shipment will really cost in the EU. It combines TARIC tariff data and CBAM obligations with live freight rates into a single landed-cost figure.",
-    architecture: [
-      "Next.js client",
-      "NestJS API",
-      "TARIC / CBAM rules engine",
-      "Freight scrapers",
-      "Landed-cost result",
-    ],
-    decisions: [
-      {
-        title: "Rules separated from the UI",
-        body: "Customs and CBAM logic lives in the NestJS service as testable units, so rule changes never ripple into the interface.",
-      },
-      {
-        title: "Automated freight data",
-        body: "Scrapers refresh freight rates on a schedule, so calculations use current numbers instead of manual entry.",
-      },
-    ],
-    stack: ["Next.js", "NestJS", "TypeScript", "TARIC", "CBAM"],
-    links: [],
-    image: "/projects/tradeklar.png",
   },
   {
     slug: "reliable-queue",
@@ -179,43 +146,50 @@ export const experience: {
   current?: boolean
 }[] = [
   {
-    role: "Freelance AI & Software Engineer",
+    role: "Freelance Full Stack Software Engineer",
     org: "Tradeklar",
+    note: "Full-stack architecture, performance caching, and applied AI workflows",
     period: "Aug 2026 – Present",
     current: true,
   },
   {
-    role: "Software Engineer",
+    role: "Full Stack Software Engineer",
     org: "Metarune Labs",
-    note: "100K+ users, multi-tenant AWS & LLM features",
-    period: "2023 – 2026",
+    note: "Real-time chat platform (100K+ users, $10M+ revenue), AWS Lambda & SQS, led 7+ frontend engineers",
+    period: "Nov 2024 – Mar 2026",
   },
   {
-    role: "Azure AI Apps & Agents Developer Associate (AI-103)",
+    role: "Associate Software Engineer",
+    org: "Metarune Labs",
+    note: "Node.js REST APIs, Next.js, React Native, and Jest/Vitest/Playwright testing",
+    period: "Apr 2023 – Nov 2024",
+  },
+  {
+    role: "Trainee Software Engineer",
+    org: "Metarune Labs",
+    note: "Frontend, backend, and React Native application foundations",
+    period: "Nov 2022 – Apr 2023",
+  },
+]
+
+export const educationAndCerts: {
+  title: string
+  org: string
+  period: string
+}[] = [
+  {
+    title: "B.Sc. (Hons) in Information Technology (Software Engineering)",
+    org: "SLIIT",
+    period: "2023 – 2027",
+  },
+  {
+    title: "Azure AI Apps and Agents Developer Associate (AI-103)",
     org: "Microsoft",
     period: "Aug 2026",
   },
   {
-    role: "B.Sc. (Hons) Software Engineering",
-    org: "SLIIT",
-    period: "2023 – 2027",
-  },
-]
-
-export const writing = [
-  {
-    title: "Three Signs Your Application Needs Caching (and Two Signs It Doesn't)",
-    date: "2025-03",
-    href: "https://medium.com/@pasindulanka/three-signs-your-application-needs-caching-and-two-signs-it-doesnt-8552e5609ae8",
-  },
-  {
-    title: "Caching Everything: Why More Cache Doesn't Mean Better Performance",
-    date: "2025-02",
-    href: "https://medium.com/@pasindulanka/caching-everything-why-more-cache-doesnt-mean-better-performance-ce29b43d1f1a",
-  },
-  {
-    title: "REST vs GraphQL vs gRPC: What Actually Works in Production",
-    date: "2024-11",
-    href: "https://medium.com/@pasindulanka/rest-vs-graphql-vs-grpc-what-actually-works-in-production-8b87eff3f5b4",
+    title: "AI Engineer for Developers Associate",
+    org: "DataCamp",
+    period: "2026",
   },
 ]
