@@ -1,6 +1,6 @@
 import Image from "next/image"
 
-import { experience, profile, projects } from "@/data/portfolio"
+import { profile, projects } from "@/data/portfolio"
 
 const excludedTools = new Set(["MIT License", "npm"])
 
@@ -41,49 +41,12 @@ export function About() {
 
         <div className="md:col-span-8">
           <h3 className="text-2xl font-semibold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[32px]">
-            Engineer who cares about the{" "}
-            <span className="font-serif text-[1.12em] font-normal italic">boring parts</span>.
+            Building AI that holds up in{" "}
+            <span className="font-serif text-[1.12em] font-normal italic">production</span>.
           </h3>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-body sm:text-base">
             {profile.bio}
           </p>
-
-          <div className="mt-10 border-t border-line pt-8">
-            <div className="flex items-baseline justify-between gap-2">
-              <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                Experience
-              </h4>
-              <span className="font-mono text-xs text-muted">2023 – 2027</span>
-            </div>
-
-            <ol className="mt-5 divide-y divide-line">
-              {experience.map((item) => (
-                <li
-                  key={`${item.role}-${item.org}`}
-                  className="flex flex-col gap-1 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
-                >
-                  <div className="flex items-start gap-3">
-                    <span
-                      aria-hidden
-                      className={`mt-2 size-2 shrink-0 rounded-full ${
-                        item.current ? "bg-[#6d9e00] ring-4 ring-accent/45" : "bg-line"
-                      }`}
-                    />
-                    <div>
-                      <p className="text-sm font-semibold text-ink sm:text-[15px]">
-                        {item.role}
-                      </p>
-                      <p className="text-sm text-body">{item.org}</p>
-                      {item.note && <p className="mt-1 text-xs text-muted">{item.note}</p>}
-                    </div>
-                  </div>
-                  <span className="shrink-0 pl-5 font-mono text-xs text-muted sm:pl-0 sm:pt-0.5">
-                    {item.period}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
 
           <div className="mt-10 border-t border-line pt-8">
             <h4 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">

@@ -1,8 +1,8 @@
 import { About } from "@/components/About"
 import { Contact } from "@/components/Contact"
+import { Experience } from "@/components/Experience"
 import { Hero } from "@/components/Hero"
 import { Work } from "@/components/Work"
-import { Writing } from "@/components/Writing"
 
 export default function Home() {
   return (
@@ -10,7 +10,7 @@ export default function Home() {
       <Hero />
       <Work />
       <About />
-      <Writing />
+      <Experience />
       <Contact />
     </>
   )
