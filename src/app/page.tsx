@@ -1,17 +1,17 @@
-import { AboutBento } from "@/components/AboutBento"
+import { About } from "@/components/About"
+import { Contact } from "@/components/Contact"
 import { Hero } from "@/components/Hero"
-import { Projects } from "@/components/Projects"
-import { WritingList } from "@/components/WritingList"
+import { Work } from "@/components/Work"
+import { Writing } from "@/components/Writing"
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <div className="w-full bg-[#F6F6F6] rounded-t-[32px] md:rounded-t-[44px] border-t border-[#EFEFEF] pb-6">
-        <Projects />
-        <AboutBento />
-        <WritingList />
-      </div>
+      <Work />
+      <About />
+      <Writing />
+      <Contact />
     </>
   )
 }
