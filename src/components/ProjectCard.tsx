@@ -1,33 +1,43 @@
 import Image from "next/image"
 import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 
 import type { Project } from "@/data/portfolio"
-import { Pill } from "./Pill"
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <Link
-      href={`/work/${project.slug}`}
-      className="group flex flex-col rounded-[24px] border border-[#ECECEC] bg-white p-5 transition-colors duration-150 hover:border-[#D4D4D8]"
-    >
-      <div className="flex flex-wrap gap-2 mb-4">
-        <Pill tone="indigo">{project.category}</Pill>
-        <Pill tone="purple">{project.type}</Pill>
-        <Pill tone="rose">{project.year}</Pill>
-      </div>
-      <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden mb-5 bg-[#F3F4F6]">
+    <Link href={`/work/${project.slug}`} className="group flex flex-col">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-line/40 ring-1 ring-black/[0.06]">
         <Image
           src={project.image}
-          alt={`${project.title} abstract preview`}
+          alt={`${project.title} preview`}
           fill
-          sizes="(max-width: 768px) 100vw, 440px"
-          className="object-cover transition-transform duration-150 group-hover:scale-[1.015]"
+          sizes="(min-width: 768px) 520px, 100vw"
+          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.025]"
         />
       </div>
-      <h3 className="text-xl font-bold text-[#111111] tracking-[-0.02em] group-hover:underline decoration-1 underline-offset-4">
-        {project.title}
-      </h3>
-      <p className="mt-2 line-clamp-3 text-[13.5px] leading-relaxed text-[#6B7280]">{project.summary}</p>
+
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h3 className="text-xl font-semibold tracking-[-0.025em] text-ink">
+            {project.title}
+          </h3>
+          <p className="mt-0.5 font-mono text-xs text-muted">
+            {project.category} · {project.year}
+          </p>
+        </div>
+
+        <ArrowUpRight
+          aria-hidden
+          className="mt-1 size-5 shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
+        />
+      </div>
+
+      <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-body">{project.summary}</p>
+
+      <p className="mt-3 font-mono text-[11px] text-muted">
+        {project.stack.slice(0, 3).join(" · ")}
+      </p>
     </Link>
   )
 }
