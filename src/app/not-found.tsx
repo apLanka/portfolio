@@ -1,15 +1,22 @@
 import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 
 export default function NotFound() {
   return (
-    <section className="max-w-[960px] mx-auto px-6 py-24 text-center">
-      <h1 className="text-4xl font-bold tracking-[-0.03em] text-[#111111]">Page not found</h1>
-      <p className="mt-3 text-sm text-[#6B7280]">The page you are looking for does not exist.</p>
+    <section className="flex min-h-[65vh] flex-col items-start justify-center py-24">
+      <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Error / 404</p>
+      <h1 className="mt-3 font-serif text-[clamp(5rem,18vw,9rem)] italic leading-none text-ink">
+        404
+      </h1>
+      <p className="mt-4 max-w-sm text-sm text-body">
+        This page doesn&apos;t exist or may have been moved.
+      </p>
       <Link
         href="/"
-        className="mt-6 inline-block text-sm font-medium text-[#111111] hover:underline underline-offset-4"
+        className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-200 hover:decoration-ink"
       >
-        ← Back home
+        <ArrowLeft className="size-4" aria-hidden />
+        Back home
       </Link>
     </section>
   )
