@@ -11,7 +11,7 @@
 }
 
 html {
-  scroll-behavior: auto;
+  scroll-behavior: smooth;
   background: #ffffff;
 }
 
@@ -73,6 +73,10 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-float-ai,
   .animate-float-photo,
   .animate-float-term,

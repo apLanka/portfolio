@@ -1,6 +1,6 @@
 export const profile = {
   name: "Pasindu Lanka",
-  brand: "Pasindu.",
+  brand: "Lanka.",
   url: "https://www.pasindulanka.me",
   email: "hello@pasindulanka.me",
   subtitle:
