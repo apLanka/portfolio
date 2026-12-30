@@ -4,23 +4,32 @@ import { navLinks, profile } from "@/data/portfolio"
 
 export function Navbar() {
   return (
-    <header className="w-full bg-[#FFFFFF]">
-      <div className="h-20 flex items-center justify-between max-w-[960px] w-full mx-auto px-6 gap-4">
-        <Link href="/" className="font-bold text-lg tracking-tight text-[#111111] whitespace-nowrap">
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/85 backdrop-blur-md">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-16 max-w-[1080px] items-center justify-between gap-6 px-5 sm:px-8"
+      >
+        <Link
+          href="/"
+          className="inline-flex shrink-0 items-baseline text-[17px] font-semibold tracking-[-0.03em] text-ink"
+        >
           {profile.brand}
+          <span className="font-serif text-[22px] italic leading-none text-ink">.</span>
         </Link>
-        <nav aria-label="Primary" className="flex items-center gap-5 sm:gap-8">
-          {navLinks.map((l) => (
-            <Link
-              key={l.label}
-              href={l.href}
-              className="text-sm font-medium text-[#6B7280] hover:text-[#111111] whitespace-nowrap transition-colors duration-150"
-            >
-              {l.label}
-            </Link>
+
+        <ul className="flex items-center gap-5 sm:gap-8">
+          {navLinks.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="text-sm text-body transition-colors duration-200 hover:text-ink"
+              >
+                {item.label}
+              </Link>
+            </li>
           ))}
-        </nav>
-      </div>
+        </ul>
+      </nav>
     </header>
   )
 }
