@@ -1,22 +1,16 @@
-import { TLink } from "@/components/motion/page-transition"
-import { ArrowLeft } from "@/components/ui/icons"
+import Link from "next/link"
 
 export default function NotFound() {
   return (
-    <section
-      id="top"
-      data-tone="graphite"
-      className="shell relative flex min-h-svh flex-col justify-center py-28"
-    >
-      <p className="mono-label mb-6 text-mute">Error 404 / Route not found</p>
-      <h1 className="f-display text-[clamp(6rem,30vw,28rem)] leading-[0.8]">404</h1>
-      <p className="mt-8 max-w-[36ch] text-xl text-mute">
-        This page returned nothing. The agent has hit its retry limit.
-      </p>
-      <TLink href="/" label="Home" className="btn mt-10 w-fit">
-        <ArrowLeft />
-        Back to the start
-      </TLink>
+    <section className="max-w-[960px] mx-auto px-6 py-24 text-center">
+      <h1 className="text-4xl font-bold tracking-[-0.03em] text-[#111111]">Page not found</h1>
+      <p className="mt-3 text-sm text-[#6B7280]">The page you are looking for does not exist.</p>
+      <Link
+        href="/"
+        className="mt-6 inline-block text-sm font-medium text-[#111111] hover:underline underline-offset-4"
+      >
+        ← Back home
+      </Link>
     </section>
   )
 }
