@@ -30,7 +30,7 @@ export default async function CaseStudy({ params }: Props) {
     <article className="pb-8 pt-10 sm:pt-14">
       <Link
         href="/#projects"
-        className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors duration-200 hover:text-ink"
+        className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors duration-200 hover:text-pill-ink"
       >
         <ArrowLeft className="size-3.5" aria-hidden />
         All work
@@ -58,7 +58,7 @@ export default async function CaseStudy({ params }: Props) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-ink/85"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-ink/85"
                 >
                   {link.label}
                   <ArrowUpRight className="size-4" aria-hidden />
@@ -69,7 +69,7 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </header>
 
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-line/40 ring-1 ring-black/[0.06]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
         <Image
           src={project.image}
           alt={`${project.title} screenshot`}
@@ -105,7 +105,7 @@ export default async function CaseStudy({ params }: Props) {
                 </>
               )}
               <div className="relative z-10 flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pr-4">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-canvas font-mono text-xs font-medium text-ink">
+                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-mono text-xs font-medium text-pill-ink">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="text-sm font-medium leading-snug text-ink">{step}</span>
@@ -151,7 +151,7 @@ export default async function CaseStudy({ params }: Props) {
         </div>
         <ArrowRight
           aria-hidden
-          className="size-6 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-ink"
+          className="size-6 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-accent"
         />
       </Link>
     </article>

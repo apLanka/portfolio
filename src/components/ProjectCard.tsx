@@ -7,7 +7,7 @@ import type { Project } from "@/data/portfolio"
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link href={`/work/${project.slug}`} className="group flex flex-col">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-line/40 ring-1 ring-black/[0.06]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-line transition-colors duration-200 group-hover:ring-accent/60">
         <Image
           src={project.image}
           alt={`${project.title} preview`}
@@ -29,7 +29,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <ArrowUpRight
           aria-hidden
-          className="mt-1 size-5 shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"
+          className="mt-1 size-5 shrink-0 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
         />
       </div>
 

@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { ThemeToggle } from "@/components/ThemeToggle"
 import { navLinks, profile } from "@/data/portfolio"
 
 export function Navbar() {
@@ -13,22 +14,24 @@ export function Navbar() {
           href="/"
           className="inline-flex shrink-0 items-baseline text-[17px] font-semibold tracking-[-0.03em] text-ink"
         >
-          {profile.brand}
-          <span className="font-serif text-[22px] italic leading-none text-ink">.</span>
+          {profile.name}
         </Link>
 
-        <ul className="flex items-center gap-5 sm:gap-8">
-          {navLinks.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="text-sm text-body transition-colors duration-200 hover:text-ink"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-4 sm:gap-7">
+          <ul className="flex items-center gap-5 sm:gap-8">
+            {navLinks.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="text-sm text-body transition-colors duration-200 hover:text-pill-ink"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ThemeToggle />
+        </div>
       </nav>
     </header>
   )

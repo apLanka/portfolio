@@ -24,7 +24,7 @@ export function About() {
 
       <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
         <figure className="md:col-span-4">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-line/40 ring-1 ring-black/[0.06]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
             <Image
               src={profile.avatar}
               alt={profile.name}
