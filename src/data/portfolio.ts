@@ -24,7 +24,7 @@ export const navLinks: { label: string; href: string }[] = [
   { label: "Projects", href: "/#projects" },
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Education", href: "/#education" },
 ]
 
 export type Project = {
@@ -178,7 +178,7 @@ export const educationAndCerts: {
   period: string
 }[] = [
   {
-    title: "B.Sc. (Hons) in Information Technology (Software Engineering)",
+    title: "B.Sc. (Hons) in Software Engineering",
     org: "SLIIT",
     period: "2023 – 2027",
   },

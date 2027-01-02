@@ -1,4 +1,4 @@
-import { educationAndCerts, experience } from "@/data/portfolio"
+import { experience } from "@/data/portfolio"
 
 export function Experience() {
   return (
@@ -23,7 +23,7 @@ export function Experience() {
               <span
                 aria-hidden
                 className={`mt-2 size-2 shrink-0 rounded-full ${
-                  item.current ? "bg-[#6d9e00] ring-4 ring-accent/45" : "bg-line"
+                  item.current ? "bg-accent ring-4 ring-pill-bg" : "bg-line"
                 }`}
               />
               <div>
@@ -38,29 +38,6 @@ export function Experience() {
           </li>
         ))}
       </ol>
-
-      <div className="mt-14 border-t border-line pt-12">
-        <div className="flex items-baseline justify-between gap-2">
-          <h3 className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-            Education &amp; Certifications
-          </h3>
-        </div>
-
-        <ol className="mt-6 divide-y divide-line border-y border-line">
-          {educationAndCerts.map((item) => (
-            <li
-              key={`${item.title}-${item.org}`}
-              className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-            >
-              <div>
-                <p className="text-sm font-semibold text-ink sm:text-[15px]">{item.title}</p>
-                <p className="text-sm text-body">{item.org}</p>
-              </div>
-              <span className="shrink-0 font-mono text-xs text-muted">{item.period}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
     </section>
   )
 }

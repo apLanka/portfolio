@@ -7,9 +7,10 @@ import { profile } from "@/data/portfolio"
 
 type CopyEmailProps = {
   className?: string
+  iconOnly?: boolean
 }
 
-export function CopyEmail({ className = "" }: CopyEmailProps) {
+export function CopyEmail({ className = "", iconOnly = false }: CopyEmailProps) {
   const [copied, setCopied] = useState(false)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -30,12 +31,31 @@ export function CopyEmail({ className = "" }: CopyEmailProps) {
     }
   }
 
+  if (iconOnly) {
+    return (
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-live="polite"
+        aria-label={copied ? "Email copied" : "Copy email address"}
+        title={copied ? "Copied" : "Copy email"}
+        className={`inline-flex cursor-pointer items-center justify-center text-muted transition-colors duration-200 hover:text-pill-ink ${className}`}
+      >
+        {copied ? (
+          <Check className="size-3.5 text-accent" aria-hidden />
+        ) : (
+          <Copy className="size-3.5" aria-hidden />
+        )}
+      </button>
+    )
+  }
+
   return (
     <button
       type="button"
       onClick={handleCopy}
       aria-live="polite"
-      className={`inline-flex cursor-pointer items-center gap-2 border-b border-line pb-0.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-ink ${className}`}
+      className={`inline-flex cursor-pointer items-center gap-2 border-b border-line pb-0.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent ${className}`}
     >
       {copied ? (
         <>
