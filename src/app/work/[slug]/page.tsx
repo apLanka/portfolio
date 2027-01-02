@@ -1,276 +1,166 @@
 import type { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
 import { notFound } from "next/navigation"
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 
-import { Flow } from "@/components/figures/flow"
-import { CountUp } from "@/components/motion/count-up"
-import { TLink } from "@/components/motion/page-transition"
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/ui/icons"
-import { RiseWords, ScrollWords, vars } from "@/components/ui/text"
-import { getProject, projects } from "@/content/projects"
-import { profile } from "@/content/profile"
+import { Reveal } from "@/components/Reveal"
+import { projects } from "@/data/portfolio"
 
-interface PageProps {
-  params: Promise<{ slug: string }>
-}
+type Props = { params: Promise<{ slug: string }> }
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }))
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const project = getProject(slug)
-  if (!project) return {}
-  return {
-    title: project.title,
-    description: project.problem,
-    alternates: { canonical: `/work/${slug}` },
-    openGraph: {
-      title: project.title,
-      description: project.problem,
-      type: "article",
-      url: `/work/${slug}`,
-      siteName: profile.name,
-      authors: [profile.name],
-    },
-    twitter: { card: "summary_large_image", title: project.title, description: project.problem },
-  }
+  const project = projects.find((x) => x.slug === slug)
+  return project ? { title: project.title, description: project.summary } : {}
 }
 
-function Label({ children, n }: { children: React.ReactNode; n: string }) {
-  return (
-    <p className="mono-label flex items-center gap-3 text-mute">
-      <span className="text-fg tabular">{n}</span>
-      <span aria-hidden>/</span>
-      {children}
-    </p>
-  )
-}
-
-export default async function CaseStudyPage({ params }: PageProps) {
+export default async function CaseStudy({ params }: Props) {
   const { slug } = await params
-  const project = getProject(slug)
-  if (!project) notFound()
+  const index = projects.findIndex((x) => x.slug === slug)
+  if (index === -1) notFound()
 
-  const index = projects.findIndex((p) => p.slug === slug)
-  const next = projects[(index + 1) % projects.length]
-  const nextN = String(((index + 1) % projects.length) + 1).padStart(2, "0")
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    headline: project.title,
-    description: project.problem,
-    author: { "@type": "Person", name: profile.name, url: profile.url },
-    publisher: { "@type": "Person", name: profile.name, url: profile.url },
-    url: `${profile.url}/work/${project.slug}`,
-    mainEntityOfPage: `${profile.url}/work/${project.slug}`,
-    keywords: project.stack.join(", "),
-    inLanguage: "en",
-  }
-
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: profile.url },
-      { "@type": "ListItem", position: 2, name: "Work", item: `${profile.url}/#work` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: project.title,
-        item: `${profile.url}/work/${project.slug}`,
-      },
-    ],
-  }
+  const project = projects[index]
+  const nextProject = projects[(index + 1) % projects.length]
 
   return (
-    <article>
-      <section id="top" data-tone="graphite" className="relative pb-16 pt-28 md:pb-24 md:pt-36">
-        <div className="shell">
-          <TLink
-            href="/#work"
-            label="Work"
-            className="mono-label hero-in group mb-10 inline-flex items-center gap-2 py-2 text-mute transition-colors hover:text-fg md:mb-16"
-          >
-            <ArrowLeft className="transition-transform duration-500 group-hover:-translate-x-1" />
-            All case studies
-          </TLink>
+    <article className="pb-8 pt-10 sm:pt-14">
+      <Link
+        href="/#projects"
+        className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors duration-200 hover:text-pill-ink"
+      >
+        <ArrowLeft className="size-3.5" aria-hidden />
+        All work
+      </Link>
 
-          <p className="mono-label hero-in mb-6 text-mute" style={vars({ "--d": 1 })}>
-            <span className="text-fg tabular">{String(index + 1).padStart(2, "0")}</span>
-            <span className="mx-2">/</span>
-            <span className="tabular">{String(projects.length).padStart(2, "0")}</span>
-            <span className="mx-3">—</span>
-            {project.kicker}
-          </p>
+      <header className="mt-8 pb-10 sm:pb-12">
+        <p className="font-mono text-xs text-muted">
+          {project.category} · {project.type} · {project.year}
+        </p>
+        <h1 className="mt-3 text-[clamp(2.6rem,6.5vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-ink">
+          {project.title}
+        </h1>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-body sm:text-lg">
+          {project.overview}
+        </p>
 
-          <h1>
-            <RiseWords
-              text={project.title}
-              className="f-display block text-[clamp(3.1rem,10.5vw,9.5rem)]"
-              start={2}
-            />
-          </h1>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <p className="font-mono text-xs text-muted">{project.stack.join("  ·  ")}</p>
 
-          <dl
-            className="hero-in mono-label mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line-strong pt-5 md:mt-20 md:grid-cols-4"
-            style={vars({ "--d": 8 })}
-          >
-            {[
-              ["Role", project.role],
-              ["Context", project.context],
-              ["When", project.year],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-mute">{k}</dt>
-                <dd className="mt-1 normal-case tracking-normal text-fg [font-family:var(--font-sans)] text-base">
-                  {v}
-                </dd>
-              </div>
-            ))}
-            {project.links.length > 0 ? (
-              <div>
-                <dt className="text-mute">Links</dt>
-                <dd className="mt-1 flex flex-col gap-1">
-                  {project.links.map((l) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mark-link inline-flex w-fit items-center gap-1 py-0.5"
-                    >
-                      {l.label} <ArrowUpRight />
-                    </a>
-                  ))}
-                </dd>
-              </div>
-            ) : null}
-          </dl>
-        </div>
-      </section>
-
-      <section data-tone="graphite" className="relative section-y pt-8 md:pt-16">
-        <div className="shell grid grid-cols-1 gap-16 md:gap-24">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-3">
-              <Label n="01">Problem</Label>
+          {project.links.length > 0 && (
+            <div className="flex flex-wrap gap-3">
+              {project.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition-colors duration-200 hover:bg-ink/85"
+                >
+                  {link.label}
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              ))}
             </div>
-            <ScrollWords
-              text={project.problem}
-              className="f-head text-[clamp(1.9rem,4vw,3.75rem)] lg:col-span-9"
-            />
-          </div>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8" data-reveal>
-            <div className="lg:col-span-3">
-              <Label n="02">What I built</Label>
-            </div>
-            <p className="max-w-[56ch] text-xl lg:col-span-6 lg:col-start-4 lg:text-2xl">
-              {project.built}
-            </p>
-          </div>
+          )}
         </div>
-      </section>
+      </header>
 
-      <section data-tone="bone" className="relative bg-base py-[clamp(4rem,9vw,8rem)] text-fg">
-        <div className="shell">
-          <div className="mb-10 flex items-end justify-between gap-6 md:mb-14">
-            <Label n="03">Architecture</Label>
-            <p className="mono-label hidden text-mute md:block">Hover a stage to inspect</p>
-          </div>
-          <Flow stages={project.pipeline} label={`${project.title}: architecture`} large />
-        </div>
-      </section>
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
+        <Image
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          fill
+          priority
+          sizes="(min-width: 1080px) 1016px, 100vw"
+          className="object-cover"
+        />
+      </div>
 
-      <section data-tone="graphite" className="relative section-y">
-        <div className="shell">
-          <div className="mb-10 md:mb-16">
-            <Label n="04">Technical decisions</Label>
+      <Reveal>
+        <section className="mt-14 border-t border-line py-12 sm:mt-16 sm:py-16">
+          <div className="flex items-baseline gap-4">
+            <span className="font-mono text-xs text-muted">01 /</span>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
+              Architecture{" "}
+              <span className="font-serif text-[1.12em] font-normal italic">flow</span>
+            </h2>
           </div>
-          <ol className="border-t border-line-strong">
-            {project.decisions.map((d, i) => (
-              <li
-                key={d.title}
-                data-reveal
-                className="grid grid-cols-1 gap-6 border-b border-line-strong py-10 md:py-16 lg:grid-cols-12 lg:gap-10"
-              >
-                <div className="lg:col-span-6">
-                  <span className="f-display block text-6xl text-mute md:text-8xl">
+
+          <ol className="relative mt-10 flex flex-col gap-5 md:flex-row md:items-stretch md:gap-0">
+            {project.architecture.map((step, i) => (
+              <li key={step} className="relative flex flex-1 items-center md:flex-col md:items-start">
+                {i < project.architecture.length - 1 && (
+                  <>
+                    <span
+                      aria-hidden
+                      className="absolute left-[18px] top-9 h-[calc(100%+20px)] w-px bg-line md:hidden"
+                    />
+                    <span
+                      aria-hidden
+                      className="absolute left-9 right-0 top-[18px] hidden h-px bg-line md:block"
+                    />
+                  </>
+                )}
+                <div className="relative z-10 flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pr-4">
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-mono text-xs font-medium text-pill-ink">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h2 className="f-head mt-4 text-[clamp(1.9rem,3.8vw,3.5rem)]">{d.title}</h2>
-                </div>
-                <div className="lg:col-span-5 lg:col-start-8 lg:pt-4">
-                  <p className="text-lg">{d.body}</p>
-                  {d.rejected ? (
-                    <div className="mt-6 border-l-2 border-hi pl-4">
-                      <p className="mono-label text-hi">Rejected</p>
-                      <p className="mt-1 text-mute">{d.rejected}</p>
-                    </div>
-                  ) : null}
+                  <span className="text-sm font-medium leading-snug text-ink">{step}</span>
                 </div>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
+        </section>
+      </Reveal>
 
-      <section data-tone="hi" className="relative bg-base py-[clamp(4rem,9vw,8rem)] text-fg">
-        <div className="shell">
-          <div className="mb-10 md:mb-14">
-            <Label n="05">Impact</Label>
+      <Reveal>
+        <section className="border-t border-line py-12 sm:py-16">
+          <div className="flex items-baseline gap-4">
+            <span className="font-mono text-xs text-muted">02 /</span>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
+              Key{" "}
+              <span className="font-serif text-[1.12em] font-normal italic">decisions</span>
+            </h2>
           </div>
-          <ul className="grid grid-cols-1 gap-px border-t border-line-strong sm:grid-cols-2 lg:grid-cols-3">
-            {project.impact.map((m, i) => (
-              <li key={i} data-reveal style={vars({ "--d": i })} className="py-6 pr-6 md:py-8">
-                {m.value ? (
-                  <p className="f-display text-[clamp(4.5rem,11vw,9rem)]">
-                    <CountUp value={m.value} />
-                  </p>
-                ) : null}
-                <p className={`${m.value ? "mt-2" : "f-title text-2xl md:text-3xl"} max-w-[32ch]`}>
-                  {m.text}
-                </p>
-              </li>
-            ))}
-          </ul>
 
-          <div className="mt-14 border-t border-line-strong pt-5 md:mt-20">
-            <p className="mono-label text-mute">Stack</p>
-            <p className="f-head mt-3 text-[clamp(1.6rem,3.2vw,2.75rem)]">
-              {project.stack.join(" / ")}
+          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
+            {project.decisions.map((decision) => (
+              <div key={decision.title} className="border-t border-line pt-5">
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-ink">
+                  {decision.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-body">{decision.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <Link
+          href={`/work/${nextProject.slug}`}
+          className="group flex items-center justify-between gap-4 border-t border-line py-12 transition-colors duration-200 sm:py-14"
+        >
+          <div>
+            <p className="font-mono text-xs text-muted">Next project</p>
+            <p className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+              {nextProject.title}
+            </p>
+            <p className="mt-1 font-mono text-xs text-muted">
+              {nextProject.category} · {nextProject.year}
             </p>
           </div>
-        </div>
-      </section>
-
-      <nav aria-label="Next case study" data-tone="bone" className="relative bg-base text-fg">
-        <TLink
-          href={`/work/${next.slug}`}
-          label={`Case ${nextN}`}
-          className="shell group block py-16 md:py-28"
-        >
-          <span className="mono-label text-mute">
-            Next case study <span className="mx-2">/</span> {nextN}
-          </span>
-          <span className="mt-6 flex items-end justify-between gap-8">
-            <span className="f-display max-w-[24ch] text-[clamp(2.25rem,6.6vw,6.25rem)] transition-transform duration-700 [transition-timing-function:var(--ease)] group-hover:translate-x-3">
-              {next.title}
-            </span>
-            <span className="mb-2 grid size-14 shrink-0 place-items-center rounded-full bg-hi text-hi-ink transition-transform duration-500 [transition-timing-function:var(--ease)] group-hover:scale-110 md:size-24">
-              <ArrowRight className="size-6 md:size-8" />
-            </span>
-          </span>
-        </TLink>
-      </nav>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([jsonLd, breadcrumbLd]).replace(/</g, "\\u003c"),
-        }}
-      />
+          <ArrowRight
+            aria-hidden
+            className="size-6 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-accent"
+          />
+        </Link>
+      </Reveal>
     </article>
   )
 }

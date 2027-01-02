@@ -1,17 +1,10 @@
 import type { MetadataRoute } from "next"
 
-import { projects } from "@/content/projects"
-import { profile } from "@/content/profile"
+import { profile, projects } from "@/data/portfolio"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
   return [
-    { url: profile.url, lastModified, changeFrequency: "monthly", priority: 1 },
-    ...projects.map((p) => ({
-      url: `${profile.url}/work/${p.slug}`,
-      lastModified,
-      changeFrequency: "yearly" as const,
-      priority: 0.7,
-    })),
+    { url: profile.url },
+    ...projects.map((p) => ({ url: `${profile.url}/work/${p.slug}` })),
   ]
 }

@@ -3,9 +3,7 @@ import type { NextConfig } from "next"
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: "cdn-images-1.medium.com" }],
-  },
+  devIndicators: false,
 }
 
 export default nextConfig

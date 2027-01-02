@@ -1,22 +1,23 @@
-import { TLink } from "@/components/motion/page-transition"
-import { ArrowLeft } from "@/components/ui/icons"
+import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 
 export default function NotFound() {
   return (
-    <section
-      id="top"
-      data-tone="graphite"
-      className="shell relative flex min-h-svh flex-col justify-center py-28"
-    >
-      <p className="mono-label mb-6 text-mute">Error 404 / Route not found</p>
-      <h1 className="f-display text-[clamp(6rem,30vw,28rem)] leading-[0.8]">404</h1>
-      <p className="mt-8 max-w-[36ch] text-xl text-mute">
-        This page returned nothing. The agent has hit its retry limit.
+    <section className="flex min-h-[65vh] flex-col items-start justify-center py-24">
+      <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">Error / 404</p>
+      <h1 className="mt-3 font-serif text-[clamp(5rem,18vw,9rem)] italic leading-none text-ink">
+        404
+      </h1>
+      <p className="mt-4 max-w-sm text-sm text-body">
+        This page doesn&apos;t exist or may have been moved.
       </p>
-      <TLink href="/" label="Home" className="btn mt-10 w-fit">
-        <ArrowLeft />
-        Back to the start
-      </TLink>
+      <Link
+        href="/"
+        className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-200 hover:decoration-ink"
+      >
+        <ArrowLeft className="size-4" aria-hidden />
+        Back home
+      </Link>
     </section>
   )
 }

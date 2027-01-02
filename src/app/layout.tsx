@@ -1,109 +1,94 @@
 import "./globals.css"
 
 import type { Metadata, Viewport } from "next"
-import { Archivo, JetBrains_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
 
-import { Cursor } from "@/components/ui/cursor"
-import { RevealObserver } from "@/components/motion/reveal-observer"
-import { PageTransitionProvider } from "@/components/motion/page-transition"
-import { SiteFooter } from "@/components/nav/site-footer"
-import { SiteHeader } from "@/components/nav/site-header"
-import { profile } from "@/content/profile"
+import { Footer } from "@/components/Footer"
+import { Navbar } from "@/components/Navbar"
+import { SmoothScroll } from "@/components/SmoothScroll"
+import { profile } from "@/data/portfolio"
 
-const archivo = Archivo({
+const geist = Geist({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-geist",
   display: "swap",
 })
 
-const jetbrains = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-geist-mono",
+  display: "swap",
+})
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument-serif",
   display: "swap",
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
-    default: `${profile.name} — AI Engineer`,
+    default: `${profile.name} — ${profile.role}`,
     template: `%s — ${profile.name}`,
   },
-  description: profile.description,
-  keywords: [
-    "AI engineer",
-    "generative AI",
-    "LLM applications",
-    "AI agents",
-    "agentic systems",
-    "RAG",
-    "LangGraph",
-    "distributed systems",
-    "AWS",
-    "Pasindu Lanka",
-  ],
+  description: profile.subtitle,
   authors: [{ name: profile.name, url: profile.url }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: profile.name,
-    locale: "en_US",
-    title: `${profile.name} — AI Engineer`,
-    description: profile.description,
+    title: `${profile.name} — ${profile.role}`,
+    description: profile.subtitle,
     url: profile.url,
   },
   twitter: {
-    card: "summary_large_image",
-    creator: "@lankaaDev",
-    title: `${profile.name} — AI Engineer`,
-    description: profile.description,
+    card: "summary",
+    title: `${profile.name} — ${profile.role}`,
+    description: profile.subtitle,
   },
-  creator: profile.name,
-  publisher: profile.name,
-  category: "technology",
-  formatDetection: { email: false, address: false, telephone: false },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b0a",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F0E13" },
+  ],
 }
+
+const themeInitScript = `(() => {
+  try {
+    const stored = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (stored === "dark" || (!stored && prefersDark)) {
+      document.documentElement.classList.add("dark");
+    }
+  } catch {}
+})();`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${jetbrains.variable}`}>
-      <body>
-        <a
-          href="#main"
-          className="mono-label fixed left-4 top-4 z-[100] -translate-y-24 bg-hi px-3 py-2 text-hi-ink focus:translate-y-0"
-        >
-          Skip to content
-        </a>
-        <div className="grid-lines" aria-hidden>
-          <div className="shell h-full">
-            <div className="gl" />
-          </div>
-        </div>
-        <PageTransitionProvider>
-          <SiteHeader />
-          <div className="page">
-            <main id="main">{children}</main>
-            <SiteFooter />
-          </div>
-        </PageTransitionProvider>
-        <RevealObserver />
-        <Cursor />
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-screen flex flex-col">
+        <SmoothScroll>
+          <Navbar />
+          <main className="mx-auto w-full max-w-[1080px] flex-1 px-5 sm:px-8">{children}</main>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   )
