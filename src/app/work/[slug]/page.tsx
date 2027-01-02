@@ -4,6 +4,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 
+import { Reveal } from "@/components/Reveal"
 import { projects } from "@/data/portfolio"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -80,80 +81,86 @@ export default async function CaseStudy({ params }: Props) {
         />
       </div>
 
-      <section className="mt-14 border-t border-line py-12 sm:mt-16 sm:py-16">
-        <div className="flex items-baseline gap-4">
-          <span className="font-mono text-xs text-muted">01 /</span>
-          <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
-            Architecture{" "}
-            <span className="font-serif text-[1.12em] font-normal italic">flow</span>
-          </h2>
-        </div>
+      <Reveal>
+        <section className="mt-14 border-t border-line py-12 sm:mt-16 sm:py-16">
+          <div className="flex items-baseline gap-4">
+            <span className="font-mono text-xs text-muted">01 /</span>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
+              Architecture{" "}
+              <span className="font-serif text-[1.12em] font-normal italic">flow</span>
+            </h2>
+          </div>
 
-        <ol className="relative mt-10 flex flex-col gap-5 md:flex-row md:items-stretch md:gap-0">
-          {project.architecture.map((step, i) => (
-            <li key={step} className="relative flex flex-1 items-center md:flex-col md:items-start">
-              {i < project.architecture.length - 1 && (
-                <>
-                  <span
-                    aria-hidden
-                    className="absolute left-[18px] top-9 h-[calc(100%+20px)] w-px bg-line md:hidden"
-                  />
-                  <span
-                    aria-hidden
-                    className="absolute left-9 right-0 top-[18px] hidden h-px bg-line md:block"
-                  />
-                </>
-              )}
-              <div className="relative z-10 flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pr-4">
-                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-mono text-xs font-medium text-pill-ink">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="text-sm font-medium leading-snug text-ink">{step}</span>
+          <ol className="relative mt-10 flex flex-col gap-5 md:flex-row md:items-stretch md:gap-0">
+            {project.architecture.map((step, i) => (
+              <li key={step} className="relative flex flex-1 items-center md:flex-col md:items-start">
+                {i < project.architecture.length - 1 && (
+                  <>
+                    <span
+                      aria-hidden
+                      className="absolute left-[18px] top-9 h-[calc(100%+20px)] w-px bg-line md:hidden"
+                    />
+                    <span
+                      aria-hidden
+                      className="absolute left-9 right-0 top-[18px] hidden h-px bg-line md:block"
+                    />
+                  </>
+                )}
+                <div className="relative z-10 flex items-center gap-4 md:flex-col md:items-start md:gap-3 md:pr-4">
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-mono text-xs font-medium text-pill-ink">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-sm font-medium leading-snug text-ink">{step}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section className="border-t border-line py-12 sm:py-16">
+          <div className="flex items-baseline gap-4">
+            <span className="font-mono text-xs text-muted">02 /</span>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
+              Key{" "}
+              <span className="font-serif text-[1.12em] font-normal italic">decisions</span>
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
+            {project.decisions.map((decision) => (
+              <div key={decision.title} className="border-t border-line pt-5">
+                <h3 className="text-base font-semibold tracking-[-0.02em] text-ink">
+                  {decision.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-body">{decision.body}</p>
               </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
-      <section className="border-t border-line py-12 sm:py-16">
-        <div className="flex items-baseline gap-4">
-          <span className="font-mono text-xs text-muted">02 /</span>
-          <h2 className="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
-            Key{" "}
-            <span className="font-serif text-[1.12em] font-normal italic">decisions</span>
-          </h2>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
-          {project.decisions.map((decision) => (
-            <div key={decision.title} className="border-t border-line pt-5">
-              <h3 className="text-base font-semibold tracking-[-0.02em] text-ink">
-                {decision.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-body">{decision.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <Link
-        href={`/work/${nextProject.slug}`}
-        className="group flex items-center justify-between gap-4 border-t border-line py-12 transition-colors duration-200 sm:py-14"
-      >
-        <div>
-          <p className="font-mono text-xs text-muted">Next project</p>
-          <p className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
-            {nextProject.title}
-          </p>
-          <p className="mt-1 font-mono text-xs text-muted">
-            {nextProject.category} · {nextProject.year}
-          </p>
-        </div>
-        <ArrowRight
-          aria-hidden
-          className="size-6 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-accent"
-        />
-      </Link>
+      <Reveal>
+        <Link
+          href={`/work/${nextProject.slug}`}
+          className="group flex items-center justify-between gap-4 border-t border-line py-12 transition-colors duration-200 sm:py-14"
+        >
+          <div>
+            <p className="font-mono text-xs text-muted">Next project</p>
+            <p className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+              {nextProject.title}
+            </p>
+            <p className="mt-1 font-mono text-xs text-muted">
+              {nextProject.category} · {nextProject.year}
+            </p>
+          </div>
+          <ArrowRight
+            aria-hidden
+            className="size-6 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-accent"
+          />
+        </Link>
+      </Reveal>
     </article>
   )
 }
